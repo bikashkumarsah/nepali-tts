@@ -1,0 +1,7 @@
+           To run Transliteration service
+cd Transliterate_service
+python3.8 app.py 
+
+           To run TTS service
+cd TTSs/TTS/server
+python run1.py

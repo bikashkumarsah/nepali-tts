@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transliteration Service</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding-top: 50px; }
+        .container { max-width: 800px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">Transliteration Service</h1>
+        <div class="form-group">
+            <label for="text">Text to Transliterate:</label>
+            <textarea class="form-control" id="text" rows="5" placeholder="Enter text here..."></textarea>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="language">Language:</label>
+                    <select class="form-control" id="language">
+                        {% for code, name in languages.items() %}
+                        <option value="{{ code }}" {% if code == 'ne' %}selected{% endif %}>{{ name }} ({{ code }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="direction">Direction:</label>
+                    <select class="form-control" id="direction">
+                        <option value="en2indic">English to Indic</option>
+                        <option value="indic2en">Indic to English</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button id="transliterate-btn" class="btn btn-primary btn-block">Transliterate</button>
+        
+        <div class="mt-4">
+            <h3>Result:</h3>
+            <div id="result" class="alert alert-secondary" role="alert" style="min-height: 100px; white-space: pre-wrap;"></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#transliterate-btn').click(function() {
+                var text = $('#text').val();
+                var language = $('#language').val();
+                var direction = $('#direction').val();
+                
+                $('#result').text('Transliterating...');
+                
+                $.ajax({
+                    url: '/transliterate',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        text: text,
+                        language: language,
+                        direction: direction
+                    }),
+                    success: function(response) {
+                        $('#result').text(response.result);
+                    },
+                    error: function(xhr) {
+                        var errorMsg = 'Error';
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMsg += ': ' + xhr.responseJSON.error;
+                        }
+                        $('#result').text(errorMsg);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
