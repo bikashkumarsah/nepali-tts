@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Premium Nepali TTS Engine">
+    <title>Nepali TTS Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .header-img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        select.input-field {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .audio-container {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            display: none;
+        }
+
+        .audio-container.active {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+        }
+
+        .status-msg {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .details-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .details-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img class="header-img" src="{{ url_for('static', filename='tts_photo.png') }}" alt="TTS Engine">
+
+        <h1>Nepali TTS Engine</h1>
+        <p class="subtitle">High-quality synthesis with smart transliteration</p>
+
+        <div class="input-group">
+            <label for="text">Text to Speak</label>
+            <textarea id="text" class="input-field" placeholder="Nepali or English text..." rows="4"
+                autofocus></textarea>
+        </div>
+
+        <div class="settings-grid">
+            {% if use_multi_speaker %}
+            <div class="input-group">
+                <label for="speaker_id">Speaker</label>
+                <select id="speaker_id" class="input-field">
+                    {% for speaker_id in speaker_ids %}
+                    <option value="{{speaker_id}}">{{speaker_id}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            {% if use_multi_language %}
+            <div class="input-group">
+                <label for="language_id">Language</label>
+                <select id="language_id" class="input-field">
+                    {% for language_id in language_ids %}
+                    <option value="{{language_id}}">{{language_id}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            {% if use_gst %}
+            <div class="input-group">
+                <label for="style_wav">Style Config (JSON)</label>
+                <input value='{"0": 0.1}' id="style_wav" class="input-field" type="text">
+            </div>
+            {% endif %}
+        </div>
+
+        <button id="speak-button" class="btn-primary">Synthesize Audio</button>
+        <p id="message" class="status-msg"></p>
+
+        <div id="audio-container" class="audio-container">
+            <audio id="audio" controls></audio>
+        </div>
+
+        {% if show_details %}
+        <a href="/details" class="details-link">View Model Details</a>
+        {% endif %}
+    </div>
+
+    <script>
+        function q(selector) { return document.querySelector(selector) }
+
+        function getTextValue(selector) {
+            const el = q(selector);
+            return el ? el.value : "";
+        }
+
+        function do_tts() {
+            const text = q('#text').value.trim();
+            const speaker_id = getTextValue('#speaker_id');
+            const style_wav = getTextValue('#style_wav');
+            const language_id = getTextValue('#language_id');
+
+            if (!text) return;
+
+            const btn = q('#speak-button');
+            const msg = q('#message');
+            const audioCont = q('#audio-container');
+            const audio = q('#audio');
+
+            msg.textContent = 'Synthesizing... Please wait.';
+            btn.disabled = true;
+            audioCont.classList.remove('active');
+
+            const url = `/api/tts?text=${encodeURIComponent(text)}&speaker_id=${encodeURIComponent(speaker_id)}&style_wav=${encodeURIComponent(style_wav)}&language_id=${encodeURIComponent(language_id)}`;
+
+            fetch(url, { cache: 'no-cache' })
+                .then(res => {
+                    if (!res.ok) throw Error(res.statusText);
+                    return res.blob();
+                })
+                .then(blob => {
+                    msg.textContent = '';
+                    btn.disabled = false;
+                    audio.src = URL.createObjectURL(blob);
+                    audioCont.classList.add('active');
+                    audio.play();
+                })
+                .catch(err => {
+                    msg.textContent = 'Error: ' + err.message;
+                    btn.disabled = false;
+                });
+        }
+
+        q('#speak-button').addEventListener('click', do_tts);
+
+        q('#text').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                do_tts();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
