@@ -1,31 +1,31 @@
-Project Overview:
+## Project Overview:
 
 Building natural-sounding speech synthesis for low-resource languages is notoriously difficult. Most existing Nepali TTS systems rely on outdated concatenative methods that sound robotic and unnatural. To solve this, I co-developed a complete, end-to-end deep learning Text-to-Speech (TTS) pipeline that converts Nepali text into high-fidelity, human-like speech.
 
 This system was built with accessibility in mind—aimed at helping visually impaired individuals, aiding people with reading difficulties, and providing automated audio for news broadcasting.
 
-The Solution & Core Pipeline:
+## The Solution & Core Pipeline:
 
-Deep Learning Architecture: Implemented a non-autoregressive acoustic model using Glow-TTS to generate mel-spectrograms from text, paired with a HiFi-GAN vocoder to convert those spectrograms into natural, high-fidelity audio waveforms.
+- Deep Learning Architecture: Implemented a non-autoregressive acoustic model using Glow-TTS to generate mel-spectrograms from text, paired with a HiFi-GAN vocoder to convert those spectrograms into natural, high-fidelity audio waveforms.
 
-Custom Data Engineering: Overcame the lack of Nepali speech datasets by curating and preprocessing over 2,000+ multi-speaker audio samples from OpenSLR, plus custom recordings. Built a pipeline to resample audio (22.05 kHz) and romanize/normalize the text transcripts.
+- Custom Data Engineering: Overcame the lack of Nepali speech datasets by curating and preprocessing over 2,000+ multi-speaker audio samples from OpenSLR, plus custom recordings. Built a pipeline to resample audio (22.05 kHz) and romanize/normalize the text transcripts.
 
-Heavy Model Training: Utilized the Coqui TTS toolkit for model training on cloud GPUs. Pre-trained the Glow-TTS model for over 910,000 steps and the HiFi-GAN vocoder for 700,000 steps, followed by fine-tuning on a single speaker dataset for maximum naturalness.
+- Heavy Model Training: Utilized the Coqui TTS toolkit for model training on cloud GPUs. Pre-trained the Glow-TTS model for over 910,000 steps and the HiFi-GAN vocoder for 700,000 steps, followed by fine-tuning on a single speaker dataset for maximum naturalness.
 
-Interactive Web App: Built a user-friendly frontend interface using Gradio. The UI allows users to input text, record audio, automatically scrape news text (from Onlinekhabar), and generate real-time synthesized speech.
+- Interactive Web App: Built a user-friendly frontend interface using Gradio. The UI allows users to input text, record audio, automatically scrape news text (from Onlinekhabar), and generate real-time synthesized speech.
 
-Key Achievements & Performance:
+## Key Achievements & Performance:
 
-High Naturalness: Achieved an overall Mean Opinion Score (MOS) of 3.59/5.0 in subjective evaluations, with specific audio samples scoring as high as 4.07, proving highly intelligible and natural-sounding output.
+- High Naturalness: Achieved an overall Mean Opinion Score (MOS) of **3.59/5.0** in subjective evaluations, with specific audio samples scoring as high as **4.07**, proving highly intelligible and natural-sounding output.
 
-Highly Optimized Inference: Engineered the system to be highly efficient, successfully achieving an inference rate of just 2 seconds per 10-word sentence on a CPU—proving the model is lightweight enough to run without expensive dedicated GPU resources.
+- Highly Optimized Inference: Engineered the system to be highly efficient, successfully achieving an inference rate of just **2 seconds per 10-word sentence** on a CPU—proving the model is lightweight enough to run without expensive dedicated GPU resources.
 
 Core Tech Stack:
 
-AI/ML Frameworks: Python, Coqui TTS, Glow-TTS, HiFi-GAN
-Data Processing: Librosa (Audio), AI4Bharat Xlit (Transliteration/Romanization)
-Cloud & Hardware: Kaggle/Cloud GPUs, CUDA
-Frontend/UI: Bootstrap
+- AI/ML Frameworks: Python, Coqui TTS, Glow-TTS, HiFi-GAN
+- Data Processing: Librosa (Audio), AI4Bharat Xlit (Transliteration/Romanization)
+- Cloud & Hardware: Kaggle/Cloud GPUs, CUDA
+- Frontend/UI: Bootstrap
 
 
 
